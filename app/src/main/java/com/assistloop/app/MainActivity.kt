@@ -77,8 +77,8 @@ class MainActivity : ComponentActivity() {
     fun MainScreen() {
         val isRunning by LoopState.isRunning.collectAsState()
         val logs by LoopState.logs.collectAsState()
-        var onSeconds by remember { mutableStateOf("5") }
-        var offSeconds by remember { mutableStateOf("10") }
+        var onSeconds by remember { mutableStateOf("1") }
+        var offSeconds by remember { mutableStateOf("11") }
         var showCreditsDialog by remember { mutableStateOf(true) }
 
         val pm = getSystemService(PowerManager::class.java)
@@ -194,8 +194,8 @@ class MainActivity : ComponentActivity() {
                             action = LoopForegroundService.ACTION_STOP
                         } else {
                             action = LoopForegroundService.ACTION_START
-                            putExtra(LoopForegroundService.EXTRA_ON_SECONDS, onSeconds.toIntOrNull() ?: 5)
-                            putExtra(LoopForegroundService.EXTRA_OFF_SECONDS, offSeconds.toIntOrNull() ?: 10)
+                            putExtra(LoopForegroundService.EXTRA_ON_SECONDS, onSeconds.toIntOrNull() ?: 1)
+                            putExtra(LoopForegroundService.EXTRA_OFF_SECONDS, offSeconds.toIntOrNull() ?: 11)
                         }
                     }
                     if (isRunning) startService(intent) else startForegroundService(intent)

@@ -67,8 +67,8 @@ class LoopForegroundService : Service() {
             return START_NOT_STICKY
         }
 
-        val onSec = intent?.getIntExtra(EXTRA_ON_SECONDS, 5) ?: 5
-        val offSec = intent?.getIntExtra(EXTRA_OFF_SECONDS, 10) ?: 10
+        val onSec = intent?.getIntExtra(EXTRA_ON_SECONDS, 1) ?: 1
+        val offSec = intent?.getIntExtra(EXTRA_OFF_SECONDS, 11) ?: 11
 
         startForeground(NOTIF_ID, buildNotification("Running: ON ${onSec}s / OFF ${offSec}s"))
         acquireWakeLock()
