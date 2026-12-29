@@ -165,7 +165,7 @@ class LoopForegroundService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return Notification.Builder(this, CHANNEL_ID)
-            .setContentTitle("4G Assist Loop")
+            .setContentTitle("SZ Connect")
             .setContentText(text)
             .setSmallIcon(android.R.drawable.ic_menu_rotate)
             .setContentIntent(openPending)
