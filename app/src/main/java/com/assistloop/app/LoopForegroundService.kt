@@ -89,6 +89,20 @@ class LoopForegroundService : Service() {
     }
 
     private fun toggleAirplaneMode(enable: Boolean) {
+        if (rikka.shizuku.Shizuku.pingBinder() &&
+            rikka.shizuku.Shizuku.checkSelfPermission() == android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            try {
+                val cmd = arrayOf("cmd", "connectivity", "airplane-mode", if (enable) "enable" else "disable")
+                val proc = rikka.shizuku.Shizuku.newProcess(cmd, null, null)
+                val code = proc.waitFor()
+                val current = Settings.Global.getInt(contentResolver, Settings.Global.AIRPLANE_MODE_ON, -1)
+                LoopState.log("Shizuku airplane=$enable (exit=$code) -> global=$current")
+                return
+            } catch (e: Exception) {
+                LoopState.log("Shizuku failed: ${e.message}, trying voice intent...")
+            }
+        }
         try {
             val voiceIntent = Intent("android.settings.VOICE_CONTROL_AIRPLANE_MODE").apply {
                 addCategory(Intent.CATEGORY_VOICE)
