@@ -94,7 +94,8 @@ class LoopForegroundService : Service() {
         ) {
             try {
                 val cmd = arrayOf("cmd", "connectivity", "airplane-mode", if (enable) "enable" else "disable")
-                val proc = rikka.shizuku.Shizuku.newProcess(cmd, null, null)
+                val service = moe.shizuku.server.IShizukuService.Stub.asInterface(rikka.shizuku.Shizuku.getBinder())
+                val proc = service.newProcess(cmd, null, null)
                 val code = proc.waitFor()
                 val current = Settings.Global.getInt(contentResolver, Settings.Global.AIRPLANE_MODE_ON, -1)
                 LoopState.log("Shizuku airplane=$enable (exit=$code) -> global=$current")
